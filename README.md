@@ -19,7 +19,7 @@ DSH（DeepSeek Harness）的 Everything 搜索工具插件。给 DSH Agent 注�
 
 - Windows 系统
 - [Everything](https://www.voidtools.com/Everything-Download) **正在运行**
-- DeepSeek Harness（DSH）profile 的 node_modules 中有 `koffi`（DSH 自带）
+- DeepSeek Harness（DSH）**0.1.0-rc.6 ~ 0.2.x**（含 `0.2.1-rc.2`；`koffi` 由 DSH 自带）
 
 ## 🛠️ 安装
 
@@ -28,6 +28,20 @@ dsh plugin --profile web add "github:roxyyn0304/dsh-tool-everything"
 ```
 
 装完**硬刷新浏览器**（`Ctrl+Shift+R`），**新开会话**即可使用。
+
+> ⚠️ 请确认安装的是 **0.2.1 及以上**版本。0.2.0 的 `peerDependencies`
+> 只声明了 `^0.1.0-rc.6`，会被 DSH 0.2.x 的兼容性检查判为不兼容并拒绝安装
+> （报错 `incompatible-version`）。0.2.1 起改用
+> `engines.dsh: ">=0.1.0-rc.6 <0.3.0-0"` 声明兼容范围。
+
+### 从旧版本升级
+
+```powershell
+dsh plugin --profile web add "github:roxyyn0304/dsh-tool-everything"
+```
+
+若之前装过 0.2.0，重新执行上面的 `add` 即可覆盖。若 profile 里残留了
+0.2.0 的版本豁免（`compatibility.json`），升级后可以删掉，不再需要。
 
 ## ⚙️ 配置
 
@@ -64,6 +78,9 @@ dsh plugin --profile web add "github:roxyyn0304/dsh-tool-everything"
 - `Everything64.dll` 来自 [Everything SDK 1.5](https://www.voidtools.com/Everything-SDK.zip)
 - FFI 通过 [koffi](https://koffi.dev) 实现（DSH 自带）
 - 插件单文件 `lib/index.js`，ESM 模块，Cordis 插件规范
+- 版本兼容：`engines.dsh` 声明 `>=0.1.0-rc.6 <0.3.0-0`，同时保留
+  `peerDependencies` 的 `^0.1.0-rc.6 || >=0.2.0-rc.1 <0.3.0-0` 双区间，
+  让 0.1.x 与 0.2.x 两代运行时都能通过 DSH 的兼容性检查
 
 ## 📄 License
 

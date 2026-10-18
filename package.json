@@ -1,7 +1,7 @@
 {
   "name": "dsh-tool-everything",
   "description": "Model-facing Windows search tool backed by the Everything index (Everything64.dll FFI via koffi)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "main": "lib/index.js",
   "files": [
@@ -12,6 +12,9 @@
     "README.md",
     "cordis.patch.yml"
   ],
+  "engines": {
+    "dsh": ">=0.1.0-rc.6 <0.3.0-0"
+  },
   "dsh": {
     "bundle": {
       "patch": "cordis.patch.yml"
@@ -20,10 +23,10 @@
   "license": "MIT",
   "dependencies": {},
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-timeout": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6 || >=0.2.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.6 || >=0.2.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6 || >=0.2.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-timeout": "^0.1.0-rc.6 || >=0.2.0-rc.1 <0.3.0-0",
     "@deepseek-ai/schemastery": "^3.18.1"
   }
 }
