@@ -24,7 +24,7 @@ DSH（DeepSeek Harness）的 Everything 搜索工具插件。给 DSH Agent 注�
 ## 🛠️ 安装
 
 ```powershell
-dsh plugin --profile web add "github:roxyyn0304/dsh-tool-everything"
+dsh plugin --profile web add "github:Luoning77/dsh-tool-everything"
 ```
 
 装完**硬刷新浏览器**（`Ctrl+Shift+R`），**新开会话**即可使用。
@@ -37,7 +37,7 @@ dsh plugin --profile web add "github:roxyyn0304/dsh-tool-everything"
 ### 从旧版本升级
 
 ```powershell
-dsh plugin --profile web add "github:roxyyn0304/dsh-tool-everything"
+dsh plugin --profile web add "github:Luoning77/dsh-tool-everything"
 ```
 
 若之前装过 0.2.0，重新执行上面的 `add` 即可覆盖。若 profile 里残留了
